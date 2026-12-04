@@ -1,0 +1,29 @@
+<article class="blog-list-item">
+  <div class="blog-list-item__date">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">
+      {{ .Date | time.Format ":date_medium" }}
+    </time>
+  </div>
+
+  <div class="blog-list-item__body">
+    {{ with .Params.categories }}
+      <div class="blog-list-item__topics">
+        {{ range . }}
+          <a href="{{ printf "categories/%s/" (. | urlize) | relLangURL }}">{{ . }}</a>
+        {{ end }}
+      </div>
+    {{ end }}
+
+    <h2 class="blog-list-item__title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h2>
+    <p class="blog-list-item__summary">{{ .Plain | htmlUnescape | truncate 180 }}</p>
+
+    <div class="blog-list-item__footer">
+      <span>{{ .ReadingTime }} min read</span>
+      <a class="blog-list-item__link" href="{{ .RelPermalink }}">
+        Read story <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</article>

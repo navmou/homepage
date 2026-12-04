@@ -13,6 +13,8 @@ draft: false
 I came across the book's advertisement in the APS's Physics Today magazine, 
 and being an Afghan physicist, I ordered the book right away.
 
+{{< blog-figure src="/images/defiant-dreams.jpg" alt="Cover of Defiant Dreams by Sola Mahfouz and Malaina Kapoor" width="260px" align="right" caption="*Defiant Dreams* by Sola Mahfouz and Malaina Kapoor." >}}
+
 As the title suggests, the book describes the extremely hard journey of Sola (pseudonym), 
 an Afghan girl from Kandahar, towards education and a free life. The story is very motivating, 
 and the book is written in a nice narrative that summarizes the recent history of Afghanistan. 

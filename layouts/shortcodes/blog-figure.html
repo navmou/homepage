@@ -1,0 +1,14 @@
+{{- $width := .Get "width" | default "100%" -}}
+{{- if not (findRE `^[0-9]+(%|px)$` $width) -}}
+  {{- $width = "100%" -}}
+{{- end -}}
+{{- $align := .Get "align" | default "center" -}}
+{{- if not (in (slice "left" "center" "right") $align) -}}
+  {{- $align = "center" -}}
+{{- end -}}
+<figure class="blog-figure blog-figure--{{ $align }}" style="--figure-width: {{ $width }}">
+  {{ partial "image" (dict "Src" (.Get "src") "Alt" (.Get "alt") "Class" "blog-figure__image") }}
+  {{ with .Get "caption" }}
+    <figcaption>{{ . | markdownify }}</figcaption>
+  {{ end }}
+</figure>

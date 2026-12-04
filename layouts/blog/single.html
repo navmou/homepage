@@ -1,0 +1,61 @@
+{{ define "main" }}
+  <section class="blog-article section">
+    <div class="container">
+      <article class="blog-article__inner">
+        <a class="blog-article__back" href="{{ "blog/" | relLangURL }}">
+          <span aria-hidden="true">←</span> All stories
+        </a>
+
+        <header class="blog-article__header">
+          {{ with .Params.categories }}
+            <div class="blog-article__topics">
+              {{ range . }}
+                <a class="blog-topic" href="{{ printf "categories/%s/" (. | urlize) | relLangURL }}">{{ . }}</a>
+              {{ end }}
+            </div>
+          {{ end }}
+          <h1>{{ .Title }}</h1>
+          <div class="blog-article__meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+            <span aria-hidden="true">·</span>
+            <span>{{ .ReadingTime }} min read</span>
+          </div>
+        </header>
+
+        <div class="content blog-article__content">
+          {{ .Content }}
+        </div>
+
+        {{ with .Params.tags }}
+          <footer class="blog-article__footer">
+            <span class="blog-article__tag-label">Filed under</span>
+            <ul class="blog-article__tags">
+              {{ range . }}
+                <li>
+                  <a class="blog-topic" href="{{ printf "tags/%s/" (. | urlize) | relLangURL }}">{{ . | humanize }}</a>
+                </li>
+              {{ end }}
+            </ul>
+          </footer>
+        {{ end }}
+      </article>
+
+      {{ $related := where site.RegularPages "Section" "in" site.Params.mainSections }}
+      {{ $related = where $related "Title" "!=" .Title }}
+      {{ $related = $related.ByDate.Reverse | first 3 }}
+      {{ with $related }}
+        <section class="blog-related" aria-labelledby="blog-related-title">
+          <div class="blog-related__heading">
+            <p class="blog-eyebrow">Keep reading</p>
+            <h2 id="blog-related-title">More stories</h2>
+          </div>
+          <div class="blog-list">
+            {{ range . }}
+              {{ partial "components/blog-list-item" . }}
+            {{ end }}
+          </div>
+        </section>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

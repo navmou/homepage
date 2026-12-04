@@ -1,0 +1,43 @@
+{{ define "main" }}
+  {{ $pages := .RegularPages.ByDate.Reverse }}
+  {{ $paginator := .Paginate $pages 20 }}
+
+  <section class="blog-archive section">
+    <div class="container">
+      <header class="blog-archive__intro">
+        <p class="blog-eyebrow"></p>
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}
+          <p class="blog-archive__description">{{ . }}</p>
+        {{ end }}
+        <p class="blog-archive__count">
+          {{ printf "%d" (len $pages) }}
+          {{ if eq (len $pages) 1 }}story{{ else }}posts{{ end }}
+        </p>
+      </header>
+
+      {{ with site.Taxonomies.categories }}
+        <nav class="blog-topics" aria-label="Browse by topic">
+          <span class="blog-topics__label">Browse by topic</span>
+          {{ range $name, $taxonomy := . }}
+            <a class="blog-topic" href="{{ printf "categories/%s/" ($name | urlize) | relLangURL }}">
+              {{ $name | humanize }}
+              <span>{{ len $taxonomy }}</span>
+            </a>
+          {{ end }}
+        </nav>
+      {{ end }}
+
+      {{ if $paginator.Pages }}
+        <div class="blog-list">
+          {{ range $paginator.Pages }}
+            {{ partial "components/blog-list-item" . }}
+          {{ end }}
+        </div>
+        {{ partial "components/pagination.html" . }}
+      {{ else }}
+        <p class="blog-archive__empty">There are no stories here yet.</p>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

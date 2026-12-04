@@ -32,24 +32,17 @@ name = "Street"
 url = "street/"
 
 [[main]]
-name = "Blog"
-url = "blog/"
+name = "Contact"
+url = "contact/"
 weight = 5
 
 [[main]]
-name = "Contact"
-url = "contact/"
+name = "Blog"
+url = "blog/"
 weight = 6
 
-[[main]]
-weight = 7
-name = "Pages"
-hasChildren = true
 
-[[main]]
-parent = "Pages"
-name = "Categories"
-url = "categories/"
+
 
 # footer menu
 [[footer]]

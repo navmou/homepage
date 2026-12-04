@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <section class="blog-archive section">
+    <div class="container">
+      <header class="blog-archive__intro">
+        <p class="blog-eyebrow">Explore</p>
+        <h1>{{ .Title }}</h1>
+        <p class="blog-archive__description">Browse the writing by topic.</p>
+      </header>
+
+      <nav class="blog-topics blog-topics--directory" aria-label="Topics">
+        {{ if eq .Data.Plural "categories" }}
+          {{ range site.Taxonomies.categories.ByCount }}
+            <a class="blog-topic" href="{{ .Page.RelPermalink }}">
+              {{ .Page.Title }} <span>{{ .Count }}</span>
+            </a>
+          {{ end }}
+        {{ else if eq .Data.Plural "tags" }}
+          {{ range site.Taxonomies.tags.ByCount }}
+            <a class="blog-topic" href="{{ .Page.RelPermalink }}">
+              {{ .Page.Title }} <span>{{ .Count }}</span>
+            </a>
+          {{ end }}
+        {{ end }}
+      </nav>
+    </div>
+  </section>
+{{ end }}

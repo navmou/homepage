@@ -1,5 +1,5 @@
 ---
-title: "Welcome to my Blog!"
-meta_title: ""
-description: "Navid Mousavi's Blog"
+title: "Stories & Notes"
+meta_title: "Stories & Notes | Navid Mousavi"
+description: "A multilingual archive of things I want to share."
 ---
