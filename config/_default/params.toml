@@ -61,6 +61,9 @@ description = "Navid Mousavi personal webpage"
 author = "Navid Mousavi"
 image = "images/navid.jpg"
 
+[social]
+twitter = "namousavi"
+
 
 # site verifications
 # verification module: https://github.com/gethugothemes/hugo-modules/tree/master/seo-tools/site-verifications

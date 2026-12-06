@@ -39,6 +39,9 @@ module.exports = {
     tailwindcss: {},
     "@fullhuman/postcss-purgecss":
       process.env.HUGO_ENVIRONMENT === "production" ? purgecss : false,
-    autoprefixer: process.env.HUGO_ENVIRONMENT === "production" ? {} : false,
+    autoprefixer:
+      process.env.HUGO_ENVIRONMENT === "production"
+        ? { overrideBrowserslist: "defaults", stats: {} }
+        : false,
   },
 };
