@@ -18,6 +18,7 @@ env:
   HUGO_VERSION: "0.171.0"
   GO_VERSION: "1.20.5"
   NODE_VERSION: "24"
+  DART_SASS_VERSION: "1.108.2"
   TINA_CLIENT_ID: ${{ vars.TINA_CLIENT_ID }}
   TINA_TOKEN: ${{ vars.TINA_TOKEN }}
 
@@ -39,6 +40,15 @@ jobs:
           sudo mv hugo /usr/local/bin/
           rm hugo_extended_${{ env.HUGO_VERSION }}_Linux-64bit.tar.gz
           hugo version
+
+      - name: Install Dart Sass
+        run: |
+          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${{ env.DART_SASS_VERSION }}/dart-sass-${{ env.DART_SASS_VERSION }}-linux-x64.tar.gz" -o dart-sass.tar.gz
+          echo "32d2eb5b83cbc180fce9657ff3c57401a9006c59eccfe0bfdde0aa755a66d42f  dart-sass.tar.gz" | sha256sum --check --status
+          tar -xzf dart-sass.tar.gz
+          echo "$PWD/dart-sass" >> "$GITHUB_PATH"
+          ./dart-sass/sass --version
+          rm dart-sass.tar.gz
 
       - name: Install Go
         run: |
