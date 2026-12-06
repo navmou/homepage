@@ -1,7 +1,9 @@
 {{ define "main" }}
   <section class="blog-article section">
     <div class="container">
-      <article class="blog-article__inner">
+      <article
+        class="blog-article__inner"
+        {{ if .Params.persian }}lang="fa" dir="rtl" data-article-language="fa"{{ end }}>
         <a class="blog-article__back" href="{{ "blog/" | relLangURL }}">
           <span aria-hidden="true">←</span> All stories
         </a>

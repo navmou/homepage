@@ -3,6 +3,41 @@ a {
   text-decoration-line: underline;
 }
 
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+@font-face {
+  font-family: "Vazirmatn Persian";
+  src: url("/fonts/vazirmatn-v33.003-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0600-06FF,
+    U+0750-077F,
+    U+08A0-08FF,
+    U+200C-200D,
+    U+FB50-FDFF,
+    U+FE70-FEFF;
+}
+
+[data-article-language="fa"] {
+  direction: rtl;
+  text-align: start;
+}
+
+[dir="rtl"] .blog-article__back > span[aria-hidden="true"],
+[dir="rtl"] .blog-list-item__link > span[aria-hidden="true"],
+[dir="rtl"] .fa-arrow-right {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
 .blog-eyebrow {
   @apply mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary dark:text-darkmode-primary;
 }

@@ -1,4 +1,6 @@
-<article class="blog-list-item">
+<article
+  class="blog-list-item"
+  {{ if .Params.persian }}lang="fa" dir="rtl" data-article-language="fa"{{ end }}>
   <div class="blog-list-item__date">
     <time datetime="{{ .Date.Format "2006-01-02" }}">
       {{ .Date | time.Format ":date_medium" }}
