@@ -3,7 +3,6 @@ title: "How to Prove You Exist: A Swedish Bureaucratic Paradox"
 meta_title: "How to Prove You Exist: A Swedish Bureaucratic Paradox"
 description: "A personal account of proving identity in Swedish citizenship proceedings and the wider challenges facing Afghan applicants."
 date: 2026-12-02T00:00:00+01:00
-categories: ["Sweden"]
 author: "Navid Mousavi"
 tags: ["Sweden", "citizenship", "identity", "Afghanistan", "migration", "Iran"]
 draft: false

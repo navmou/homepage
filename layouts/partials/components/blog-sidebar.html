@@ -1,0 +1,53 @@
+{{ $pages := where site.RegularPages "Section" "blog" }}
+{{ $yearGroups := $pages.GroupByDate "2006" "desc" }}
+
+<aside class="blog-sidebar" aria-label="Browse articles">
+  {{ if $yearGroups }}
+    <section class="blog-sidebar__section">
+      <h2 class="blog-sidebar__heading">Archive</h2>
+      <div class="blog-sidebar__archive">
+        {{ range $yearIndex, $yearGroup := $yearGroups }}
+          <details class="blog-sidebar__year" {{ if eq $yearIndex 0 }}open{{ end }}>
+            <summary>
+              <span>{{ $yearGroup.Key }}</span>
+              <span class="blog-sidebar__count">{{ len $yearGroup.Pages }}</span>
+            </summary>
+
+            <div class="blog-sidebar__months">
+              {{ range $monthIndex, $monthGroup := $yearGroup.Pages.GroupByDate "2006-01" "desc" }}
+                {{ $firstPage := index $monthGroup.Pages 0 }}
+                <details class="blog-sidebar__month" {{ if and (eq $yearIndex 0) (eq $monthIndex 0) }}open{{ end }}>
+                  <summary>
+                    <span>{{ $firstPage.Date.Format "January" }}</span>
+                    <span class="blog-sidebar__count">{{ len $monthGroup.Pages }}</span>
+                  </summary>
+                  <ul>
+                    {{ range $monthGroup.Pages.ByDate.Reverse }}
+                      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+                    {{ end }}
+                  </ul>
+                </details>
+              {{ end }}
+            </div>
+          </details>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+
+  {{ with site.Taxonomies.tags.ByCount }}
+    <section class="blog-sidebar__section">
+      <h2 class="blog-sidebar__heading">Explore by tag</h2>
+      <ul class="blog-sidebar__tags">
+        {{ range . }}
+          <li>
+            <a href="{{ .Page.RelPermalink }}">
+              <span>{{ .Page.Title }}</span>
+              <span class="blog-sidebar__count">{{ .Count }}</span>
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+</aside>

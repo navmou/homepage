@@ -4,7 +4,6 @@ meta_title: "Defiant Dreams book review"
 description: ""
 date: 2023-10-27T05:00:00Z
 image: "/images/defiant-dreams.jpg"
-categories: ["Book review"]
 author: "Navid Mousavi"
 tags: ["books", "review" , "defiant dreams" , "afghanistan" , "women"]
 draft: false

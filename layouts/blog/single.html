@@ -9,13 +9,6 @@
         </a>
 
         <header class="blog-article__header">
-          {{ with .Params.categories }}
-            <div class="blog-article__topics">
-              {{ range . }}
-                <a class="blog-topic" href="{{ printf "categories/%s/" (. | urlize) | relLangURL }}">{{ . }}</a>
-              {{ end }}
-            </div>
-          {{ end }}
           <h1>{{ .Title }}</h1>
           <div class="blog-article__meta">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
@@ -30,7 +23,7 @@
 
         {{ with .Params.tags }}
           <footer class="blog-article__footer">
-            <span class="blog-article__tag-label">Filed under</span>
+            <span class="blog-article__tag-label">Tagged with</span>
             <ul class="blog-article__tags">
               {{ range . }}
                 <li>

@@ -8,23 +8,29 @@
         <span aria-hidden="true">←</span> All stories
       </a>
       <header class="blog-archive__intro">
-        <p class="blog-eyebrow">Topic</p>
+        <p class="blog-eyebrow">Tag</p>
         <h1>{{ .Title }}</h1>
         <p class="blog-archive__description">
           {{ len $pages }}
-          {{ if eq (len $pages) 1 }}story{{ else }}stories{{ end }}
-          filed under this topic.
+          {{ if eq (len $pages) 1 }}story matches{{ else }}stories match{{ end }}
+          this tag.
         </p>
       </header>
 
-      {{ if $paginator.Pages }}
-        <div class="blog-list">
-          {{ range $paginator.Pages }}
-            {{ partial "components/blog-list-item" . }}
+      <div class="blog-archive__layout">
+        <div class="blog-archive__main">
+          {{ if $paginator.Pages }}
+            <div class="blog-list">
+              {{ range $paginator.Pages }}
+                {{ partial "components/blog-list-item" . }}
+              {{ end }}
+            </div>
+            {{ partial "components/pagination.html" . }}
           {{ end }}
         </div>
-        {{ partial "components/pagination.html" . }}
-      {{ end }}
+
+        {{ partial "components/blog-sidebar.html" . }}
+      </div>
     </div>
   </section>
 {{ end }}

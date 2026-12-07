@@ -50,7 +50,7 @@ include_sections = ["blog"]
 show_image = true
 show_description = true
 show_tags = true
-show_categories = true
+show_categories = false
 
 
 # seo meta data for OpenGraph / Twitter Card
@@ -84,7 +84,7 @@ button = "I Accept"
 
 ######################## sidebar widgets #########################
 [widgets]
-sidebar = ["categories", "tags"]
+sidebar = ["tags"]
 
 
 # google map

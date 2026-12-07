@@ -4,7 +4,6 @@ meta_title: "My father Wahid"
 description: ""
 date: 2024-07-26T05:00:00Z
 image: "/images/my-father-Wahid.jpg"
-categories: ["Memoir"]
 author: "Navid Mousavi"
 tags: ["memoir", "father" , "afghanistan" , "death" , "loss"]
 draft: false

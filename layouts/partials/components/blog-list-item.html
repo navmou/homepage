@@ -8,10 +8,10 @@
   </div>
 
   <div class="blog-list-item__body">
-    {{ with .Params.categories }}
-      <div class="blog-list-item__topics">
+    {{ with .Params.tags }}
+      <div class="blog-list-item__tags" aria-label="Tags">
         {{ range . }}
-          <a href="{{ printf "categories/%s/" (. | urlize) | relLangURL }}">{{ . }}</a>
+          <a href="{{ printf "tags/%s/" (. | urlize) | relLangURL }}">{{ . }}</a>
         {{ end }}
       </div>
     {{ end }}
