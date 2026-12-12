@@ -1,0 +1,12 @@
+{{ $subject := printf "Thoughts on %s" .Title | urlquery }}
+<div class="blog-share{{ if .Params.persian }} blog-share--persian{{ end }}" dir="ltr">
+  <a class="blog-share__button" href="mailto:navid.mousavi93@gmail.com?subject={{ $subject }}">
+    {{ if .Params.persian }}
+      <span aria-hidden="true">←</span>
+      <span lang="fa" dir="rtl">اشتراک نظر</span>
+    {{ else }}
+      <span>Share what you think</span>
+      <span aria-hidden="true">→</span>
+    {{ end }}
+  </a>
+</div>

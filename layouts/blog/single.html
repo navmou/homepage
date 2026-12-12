@@ -18,7 +18,15 @@
         </header>
 
         <div class="content blog-article__content">
-          {{ .Content }}
+          {{ $content := .Content }}
+          {{ $shareButton := partial "components/blog-share-button.html" . }}
+          {{ if findRE `(?is)<h[1-6][^>]*id="references"[^>]*>\s*References\s*</h[1-6]>` $content }}
+            {{ $replacement := printf "%s$2" $shareButton }}
+            {{ $content = replaceRE `(?is)(<hr[^>]*>\s*)?(<h[1-6][^>]*id="references"[^>]*>\s*References\s*</h[1-6]>)` $replacement $content }}
+          {{ else }}
+            {{ $content = printf "%s%s" $content $shareButton }}
+          {{ end }}
+          {{ $content | safeHTML }}
         </div>
 
         {{ with .Params.tags }}

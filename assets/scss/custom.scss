@@ -244,6 +244,18 @@ a {
   display: flow-root;
 }
 
+.blog-share {
+  @apply my-8 flex justify-end;
+}
+
+.blog-share--persian {
+  justify-content: flex-start;
+}
+
+.blog-share__button {
+  @apply inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white no-underline shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:bg-darkmode-primary dark:text-dark dark:hover:bg-darkmode-primary dark:focus-visible:ring-offset-darkmode-body;
+}
+
 .blog-figure {
   width: var(--figure-width);
   max-width: 100%;
