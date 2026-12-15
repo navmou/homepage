@@ -166,3 +166,10 @@
 {{ with site.Params.Social.twitter }}
   <meta name="twitter:site" content="@{{ . }}" />
 {{ end }}
+
+<!-- blog RSS feed autodiscovery -->
+{{ with site.GetPage "/blog" }}
+  {{ with .OutputFormats.Get "rss" }}
+    {{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink (printf "%s blog feed" site.Title) | safeHTML }}
+  {{ end }}
+{{ end }}

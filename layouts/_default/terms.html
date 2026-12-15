@@ -10,7 +10,7 @@
       <nav class="blog-topics blog-topics--directory" aria-label="Topics">
         {{ range site.Taxonomies.tags.ByCount }}
           <a class="blog-topic" href="{{ .Page.RelPermalink }}">
-            {{ .Page.Title }} <span>{{ .Count }}</span>
+            {{ .Page.Data.Term }} <span>{{ .Count }}</span>
           </a>
         {{ end }}
       </nav>

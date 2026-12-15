@@ -58,6 +58,18 @@ a {
   @apply mt-6 text-sm font-medium text-text dark:text-darkmode-text;
 }
 
+.blog-archive__feed {
+  @apply mt-4 text-sm;
+}
+
+.blog-rss-link {
+  @apply inline-flex items-center gap-2 font-semibold text-primary no-underline hover:underline dark:text-darkmode-primary;
+
+  > svg {
+    flex: none;
+  }
+}
+
 .blog-archive__layout {
   @apply grid gap-12;
 }

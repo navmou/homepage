@@ -35,7 +35,7 @@
             <ul class="blog-article__tags">
               {{ range . }}
                 <li>
-                  <a class="blog-topic" href="{{ printf "tags/%s/" (. | urlize) | relLangURL }}">{{ . | humanize }}</a>
+                  <a class="blog-topic" href="{{ printf "tags/%s/" (. | urlize) | relLangURL }}">{{ . }}</a>
                 </li>
               {{ end }}
             </ul>

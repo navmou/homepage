@@ -9,7 +9,7 @@
       </a>
       <header class="blog-archive__intro">
         <p class="blog-eyebrow">Tag</p>
-        <h1>{{ .Title }}</h1>
+        <h1>{{ .Data.Term | default .Title }}</h1>
         <p class="blog-archive__description">
           {{ len $pages }}
           {{ if eq (len $pages) 1 }}story matches{{ else }}stories match{{ end }}

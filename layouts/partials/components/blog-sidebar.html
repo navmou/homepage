@@ -42,7 +42,7 @@
         {{ range . }}
           <li>
             <a href="{{ .Page.RelPermalink }}">
-              <span>{{ .Page.Title }}</span>
+              <span>{{ .Page.Data.Term }}</span>
               <span class="blog-sidebar__count">{{ .Count }}</span>
             </a>
           </li>
