@@ -90,9 +90,9 @@ sidebar = ["tags"]
 # google map
 [google_map]
 enable = false
-map_api_key = "AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU"
-map_latitude = "57.690158907240"
-map_longitude = "11.0751419963580"
+map_api_key = ""
+map_latitude = ""
+map_longitude = ""
 map_marker = "images/marker.png"
 
 
